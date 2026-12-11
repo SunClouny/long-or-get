@@ -39,7 +39,7 @@ if(y<19||y>H-19){end('上下の壁に触れました。');return}
 // Keep the world fixed; split movement at the seam to preserve collision order.
 let remaining=dt;while(remaining>1e-9&&state==='playing'){
 const speed=W/7*rate(),part=Math.min(remaining,(W-x)/speed),nextX=x+speed*part;
-for(const b of blocks){if(b.dead)continue;b.y+=b.fall*part;const radius=b.good?7:3;const cy=Math.max(b.y,Math.min(y,b.y+b.s));const reach=Math.sqrt(Math.max(0,radius**2-(y-cy)**2));if(Math.abs(y-cy)<radius&&nextX>=b.x-reach&&x<=b.x+b.s+reach){if(!b.good){end('赤いブロックに触れました。');return}b.dead=true;award();for(let i=0;i<12;i++)particles.push({x:b.x+b.s/2,y,vx:(Math.random()-.5)*160,vy:(Math.random()-.5)*160,life:.6})}}
+for(const b of blocks){if(b.dead)continue;b.y+=b.fall*part;const radius=b.good?7:2;const cy=Math.max(b.y,Math.min(y,b.y+b.s));const reach=Math.sqrt(Math.max(0,radius**2-(y-cy)**2));if(Math.abs(y-cy)<radius&&nextX>=b.x-reach&&x<=b.x+b.s+reach){if(!b.good){end('赤いブロックに触れました。');return}b.dead=true;award();for(let i=0;i<12;i++)particles.push({x:b.x+b.s/2,y,vx:(Math.random()-.5)*160,vy:(Math.random()-.5)*160,life:.6})}}
 x=nextX;trail.push({x,y,turn});remaining-=part;
 if(x>=W-1e-7){finishTurn();}
 }
