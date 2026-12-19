@@ -42,9 +42,9 @@ blocks.push({x:blockX,y:-size,s:size,fall:H*(.15+Math.random()*.09),good});
 }
 function award(){combo++;collected++;lastAward=[100,120,160,240,400,600][Math.min(combo-1,5)];blockScore=Math.min(Number.MAX_SAFE_INTEGER,blockScore+lastAward);score=Math.min(Number.MAX_SAFE_INTEGER,blockScore+timeScore);speedRate=Math.min(10,speedRate+[.03,.04,.06,.12,.18,.22][Math.min(combo-1,5)]);flash=.65;hud();}
 function hitsBlock(b,x,nextX,y){
-  // Red: the player's center may cross the outer 5px. Green keeps its pickup radius.
+  // The red hitbox covers 60% of the visible square's area.
   if(!b.good){
-    const inset=5;
+    const inset=b.s*(1-Math.sqrt(0.60))/2;
     return y>b.y+inset && y<b.y+b.s-inset && nextX>b.x+inset && x<b.x+b.s-inset;
   }
   const cy=Math.max(b.y,Math.min(y,b.y+b.s));
