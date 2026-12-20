@@ -97,10 +97,10 @@ R('profileForm').onsubmit=e=>{
  e.preventDefault();
  const n=R('firstName').value.trim();
  if(!n||n.length>16||/\p{C}/u.test(n)){R('nameError').textContent='名前を1〜16文字で入力してください。';return}
- try{localStorage.setItem('log.name',n);localStorage.setItem('log.confirmed','yes')}catch{}
+ try{localStorage.setItem('log.name',n);localStorage.setItem('log.confirmed','yes')}catch{R('nameError').textContent='名前を保存できません。ブラウザの保存設定を確認してください。';return}
  confirmed=true;nickname=n;R('nickname').value=n;R('profile').close();start();
 };
-R('rename').onclick=()=>{const n=R('nickname').value.trim();if(!n||/[\p{C}]/u.test(n))return R('submitMsg').textContent='表示名を入力してください。';try{localStorage.setItem('log.name',n);nickname=n;R('submitMsg').textContent='名前を保存しました。次のゲーム終了時にランキングにも反映します。'}catch{R('submitMsg').textContent='名前を保存できません。'}};
+R('rename').onclick=()=>{const n=R('nickname').value.trim();if(!n||/[\p{C}]/u.test(n))return R('submitMsg').textContent='表示名を入力してください。';try{localStorage.setItem('log.name',n);localStorage.setItem('log.confirmed','yes');confirmed=true;nickname=n;R('submitMsg').textContent='名前を保存しました。次回もこのブラウザで引き継ぎます。次のゲーム終了時にランキングにも反映します。'}catch{R('submitMsg').textContent='名前を保存できません。'}};
 R('ranks').addEventListener('keydown',e=>e.stopPropagation());
 function notice(message){
  const label=R('rankNotice');if(label)label.textContent=message;
